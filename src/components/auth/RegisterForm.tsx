@@ -6,10 +6,11 @@ import { Input, Button } from '@heroui/react';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import { registerUser } from '@/store/features/authSlice';
 import { registerSchema, RegisterFormData } from '@/lib/schemas/auth';
+import toast from 'react-hot-toast';
 
 export default function RegisterForm({ onSwitch }: { onSwitch: () => void }) {
     const dispatch = useAppDispatch();
-    const { loading, error } = useAppSelector((state) => state.auth);
+    const { loading } = useAppSelector((state) => state.auth);
     const {
         register,
         handleSubmit,
@@ -18,8 +19,13 @@ export default function RegisterForm({ onSwitch }: { onSwitch: () => void }) {
         resolver: zodResolver(registerSchema),
     });
 
-    const onSubmit = (data: RegisterFormData) => {
-        dispatch(registerUser(data));
+    const onSubmit = async (data: RegisterFormData) => {
+        const result = await dispatch(registerUser(data));
+        if (registerUser.fulfilled.match(result)) {
+            toast.success('Account created successfully!');
+        } else if (registerUser.rejected.match(result)) {
+            toast.error(result.payload as string || 'Registration failed');
+        }
     };
 
     return (
@@ -43,7 +49,6 @@ export default function RegisterForm({ onSwitch }: { onSwitch: () => void }) {
                     errorMessage={errors.password?.message}
                     variant="bordered"
                 />
-                {error && <p className="text-red-500 text-sm text-center">{error}</p>}
                 <Button
                     type="submit"
                     color="primary"

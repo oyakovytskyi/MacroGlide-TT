@@ -30,6 +30,7 @@ export const loginUser = createAsyncThunk(
         try {
             const response = await api.post('/auth/login', data);
             localStorage.setItem('access_token', response.data.access_token);
+            localStorage.setItem('user', JSON.stringify(response.data.user));
             return response.data;
         } catch (error: any) {
             return rejectWithValue(error.response?.data?.message || 'Login failed');
@@ -43,6 +44,7 @@ export const registerUser = createAsyncThunk(
         try {
             const response = await api.post('/auth/register', data);
             localStorage.setItem('access_token', response.data.access_token);
+            localStorage.setItem('user', JSON.stringify(response.data.user));
             return response.data;
         } catch (error: any) {
             return rejectWithValue(error.response?.data?.message || 'Registration failed');
@@ -59,12 +61,21 @@ const authSlice = createSlice({
             state.token = null;
             state.isAuthenticated = false;
             localStorage.removeItem('access_token');
+            localStorage.removeItem('user');
         },
         checkAuth: (state) => {
             const token = localStorage.getItem('access_token');
-            if (token) {
-                state.token = token;
-                state.isAuthenticated = true;
+            const userStr = localStorage.getItem('user');
+            if (token && userStr) {
+                try {
+                    state.token = token;
+                    state.user = JSON.parse(userStr);
+                    state.isAuthenticated = true;
+                } catch (error) {
+                    console.error('Failed to parse user from localStorage:', error);
+                    localStorage.removeItem('access_token');
+                    localStorage.removeItem('user');
+                }
             }
         }
     },
