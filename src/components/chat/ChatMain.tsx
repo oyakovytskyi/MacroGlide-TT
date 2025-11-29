@@ -10,9 +10,10 @@ import { Icon } from '@iconify/react';
 
 interface ChatMainProps {
     activeChatId: string | null;
+    onOpenSidebar: () => void;
 }
 
-export default function ChatMain({ activeChatId }: ChatMainProps) {
+export default function ChatMain({ activeChatId, onOpenSidebar }: ChatMainProps) {
     const [activeChat, setActiveChat] = useState<Chat | null>(null);
     const [newMessage, setNewMessage] = useState<Message | null>(null);
 
@@ -98,7 +99,7 @@ export default function ChatMain({ activeChatId }: ChatMainProps) {
 
     return (
         <div className="flex-1 flex flex-col bg-black">
-            <ChatHeader chat={activeChat} />
+            <ChatHeader chat={activeChat} onOpenSidebar={onOpenSidebar} />
             <MessageList chatId={activeChatId} newMessage={newMessage} />
             <MessageInput chatId={activeChatId} onSendMessage={handleSendMessage} />
         </div>

@@ -13,9 +13,11 @@ import toast from 'react-hot-toast';
 interface ChatSidebarProps {
     activeChatId: string | null;
     onChatSelect: (chatId: string) => void;
+    isOpen: boolean;
+    onClose: () => void;
 }
 
-export default function ChatSidebar({ activeChatId, onChatSelect }: ChatSidebarProps) {
+export default function ChatSidebar({ activeChatId, onChatSelect, isOpen, onClose }: ChatSidebarProps) {
     const dispatch = useAppDispatch();
     const [refreshTrigger, setRefreshTrigger] = useState(0);
     const { isOpen: isLogoutOpen, onOpen: onLogoutOpen, onClose: onLogoutClose } = useDisclosure();
@@ -37,7 +39,17 @@ export default function ChatSidebar({ activeChatId, onChatSelect }: ChatSidebarP
 
     return (
         <>
-            <div className="w-[300px] bg-gradient-to-b from-chat-bg-start to-chat-bg-end border-r border-zinc-800 flex flex-col h-screen">
+            {isOpen && (
+                <div
+                    className="fixed inset-0 bg-black/50 z-40 md:hidden"
+                    onClick={onClose}
+                />
+            )}
+
+            <div className={`
+                fixed inset-y-0 left-0 z-50 w-[300px] bg-gradient-to-b from-chat-bg-start to-chat-bg-end border-r border-zinc-800 flex flex-col h-screen transition-transform duration-300 ease-in-out md:relative md:translate-x-0
+                ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+            `}>
                 <div className="p-4 border-b border-zinc-800">
                     <div className="flex items-center justify-between mb-4">
                         <h1 className="text-sidebar-title text-white/90">Chats</h1>
