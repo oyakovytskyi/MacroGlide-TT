@@ -6,10 +6,11 @@ import { Input, Button } from '@heroui/react';
 import { useAppDispatch, useAppSelector } from '@/store/store';
 import { loginUser } from '@/store/features/authSlice';
 import { loginSchema, LoginFormData } from '@/lib/schemas/auth';
+import toast from 'react-hot-toast';
 
 export default function LoginForm({ onSwitch }: { onSwitch: () => void }) {
     const dispatch = useAppDispatch();
-    const { loading, error } = useAppSelector((state) => state.auth);
+    const { loading } = useAppSelector((state) => state.auth);
     const {
         register,
         handleSubmit,
@@ -18,8 +19,13 @@ export default function LoginForm({ onSwitch }: { onSwitch: () => void }) {
         resolver: zodResolver(loginSchema),
     });
 
-    const onSubmit = (data: LoginFormData) => {
-        dispatch(loginUser(data));
+    const onSubmit = async (data: LoginFormData) => {
+        const result = await dispatch(loginUser(data));
+        if (loginUser.fulfilled.match(result)) {
+            toast.success('Successfully logged in!');
+        } else if (loginUser.rejected.match(result)) {
+            toast.error(result.payload as string || 'Login failed');
+        }
     };
 
     return (
@@ -43,7 +49,6 @@ export default function LoginForm({ onSwitch }: { onSwitch: () => void }) {
                     errorMessage={errors.password?.message}
                     variant="bordered"
                 />
-                {error && <p className="text-red-500 text-sm text-center">{error}</p>}
                 <Button
                     type="submit"
                     color="primary"
