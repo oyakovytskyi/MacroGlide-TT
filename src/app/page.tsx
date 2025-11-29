@@ -1,14 +1,26 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useEffect } from 'react';
 import AuthWrapper from "@/components/auth/AuthWrapper";
+import ChatSidebar from "@/components/chat/ChatSidebar";
+import ChatMain from "@/components/chat/ChatMain";
+import { connectSocket, disconnectSocket } from '@/lib/socket';
 
 export default function Home() {
+  const [activeChatId, setActiveChatId] = useState<string | null>(null);
+
+  useEffect(() => {
+    connectSocket();
+    return () => {
+      disconnectSocket();
+    };
+  }, []);
+
   return (
     <AuthWrapper>
-      <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-        <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-          <h1 className="text-4xl font-bold">MacroGlide Messenger</h1>
-          <p>Welcome to the chat!</p>
-        </main>
+      <div className="flex h-screen overflow-hidden">
+        <ChatSidebar activeChatId={activeChatId} onChatSelect={setActiveChatId} />
+        <ChatMain activeChatId={activeChatId} />
       </div>
     </AuthWrapper>
   );

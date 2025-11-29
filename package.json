@@ -12,6 +12,7 @@
     "@heroui/react": "^2.8.5",
     "@heroui/theme": "^2.4.23",
     "@hookform/resolvers": "^5.2.2",
+    "@iconify/react": "^6.0.2",
     "@reduxjs/toolkit": "^2.11.0",
     "axios": "^1.13.2",
     "framer-motion": "^12.23.24",
