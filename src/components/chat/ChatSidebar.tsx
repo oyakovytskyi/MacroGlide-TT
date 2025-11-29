@@ -7,6 +7,7 @@ import { useAppDispatch } from '@/store/store';
 import { logout } from '@/store/features/authSlice';
 import SearchBar from './SearchBar';
 import ChatList from './ChatList';
+import GroupChatModal from './GroupChatModal';
 import toast from 'react-hot-toast';
 
 interface ChatSidebarProps {
@@ -17,15 +18,20 @@ interface ChatSidebarProps {
 export default function ChatSidebar({ activeChatId, onChatSelect }: ChatSidebarProps) {
     const dispatch = useAppDispatch();
     const [refreshTrigger, setRefreshTrigger] = useState(0);
-    const { isOpen, onOpen, onClose } = useDisclosure();
+    const { isOpen: isLogoutOpen, onOpen: onLogoutOpen, onClose: onLogoutClose } = useDisclosure();
+    const { isOpen: isGroupChatOpen, onOpen: onGroupChatOpen, onClose: onGroupChatClose } = useDisclosure();
 
     const handleLogout = () => {
         dispatch(logout());
         toast.success('Logged out successfully');
-        onClose();
+        onLogoutClose();
     };
 
     const handleChatCreated = () => {
+        setRefreshTrigger((prev) => prev + 1);
+    };
+
+    const handleGroupChatSuccess = () => {
         setRefreshTrigger((prev) => prev + 1);
     };
 
@@ -35,15 +41,26 @@ export default function ChatSidebar({ activeChatId, onChatSelect }: ChatSidebarP
                 <div className="p-4 border-b border-zinc-800">
                     <div className="flex items-center justify-between mb-4">
                         <h1 className="text-xl font-bold">Chats</h1>
-                        <Button
-                            isIconOnly
-                            variant="light"
-                            size="sm"
-                            onPress={onOpen}
-                            className="text-gray-400 hover:text-white"
-                        >
-                            <Icon icon="mdi:logout" className="text-xl" />
-                        </Button>
+                        <div className="flex items-center gap-2">
+                            <Button
+                                isIconOnly
+                                variant="light"
+                                size="sm"
+                                onPress={onGroupChatOpen}
+                                className="text-gray-400 hover:text-white"
+                            >
+                                <Icon icon="mdi:account-multiple-plus" className="text-xl" />
+                            </Button>
+                            <Button
+                                isIconOnly
+                                variant="light"
+                                size="sm"
+                                onPress={onLogoutOpen}
+                                className="text-gray-400 hover:text-white"
+                            >
+                                <Icon icon="mdi:logout" className="text-xl" />
+                            </Button>
+                        </div>
                     </div>
                     <SearchBar onChatCreated={handleChatCreated} />
                 </div>
@@ -54,14 +71,14 @@ export default function ChatSidebar({ activeChatId, onChatSelect }: ChatSidebarP
                 />
             </div>
 
-            <Modal isOpen={isOpen} onClose={onClose} placement="center">
+            <Modal isOpen={isLogoutOpen} onClose={onLogoutClose} placement="center">
                 <ModalContent>
                     <ModalHeader className="flex flex-col gap-1">Confirm Logout</ModalHeader>
                     <ModalBody>
                         <p>Are you sure you want to logout?</p>
                     </ModalBody>
                     <ModalFooter>
-                        <Button variant="light" onPress={onClose}>
+                        <Button variant="light" onPress={onLogoutClose}>
                             Cancel
                         </Button>
                         <Button color="danger" onPress={handleLogout}>
@@ -70,6 +87,12 @@ export default function ChatSidebar({ activeChatId, onChatSelect }: ChatSidebarP
                     </ModalFooter>
                 </ModalContent>
             </Modal>
+
+            <GroupChatModal
+                isOpen={isGroupChatOpen}
+                onClose={onGroupChatClose}
+                onSuccess={handleGroupChatSuccess}
+            />
         </>
     );
 }

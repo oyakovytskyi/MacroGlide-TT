@@ -36,6 +36,11 @@ export interface CreateSingleChatRequest {
     otherUserId: string;
 }
 
+export interface CreateGroupChatRequest {
+    name: string;
+    memberIds: string[];
+}
+
 export interface SearchUsersResponse {
     id: string;
     displayName: string;
