@@ -6,6 +6,7 @@ import { Icon } from '@iconify/react';
 import { chatService } from '@/services/chatService';
 import { SearchUsersResponse } from '@/types/chat';
 import toast from 'react-hot-toast';
+import UserAvatar from '@/components/shared/UserAvatar';
 
 interface GroupChatModalProps {
     isOpen: boolean;
@@ -144,13 +145,12 @@ export default function GroupChatModal({ isOpen, onClose, onSuccess }: GroupChat
                                             isSelected={selectedUserIds.has(user.id)}
                                             onValueChange={() => toggleUser(user.id)}
                                         />
-                                        <div className="w-10 h-10 rounded-full bg-zinc-700 flex items-center justify-center flex-shrink-0">
-                                            {user.avatarUrl ? (
-                                                <img src={user.avatarUrl} alt={user.displayName} className="w-full h-full rounded-full" />
-                                            ) : (
-                                                <Icon icon="mdi:account" className="text-gray-400 text-xl" />
-                                            )}
-                                        </div>
+                                        <UserAvatar
+                                            avatarUrl={user.avatarUrl}
+                                            name={user.displayName}
+                                            className="w-10 h-10"
+                                            iconClassName="text-xl"
+                                        />
                                         <span className="flex-1">{user.displayName}</span>
                                     </div>
                                 ))

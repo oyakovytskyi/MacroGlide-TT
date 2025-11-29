@@ -5,6 +5,7 @@ import { Input } from '@heroui/react';
 import { Icon } from '@iconify/react';
 import { chatService } from '@/services/chatService';
 import { SearchUsersResponse } from '@/types/chat';
+import UserAvatar from '@/components/shared/UserAvatar';
 
 interface SearchBarProps {
     onChatCreated: () => void;
@@ -74,7 +75,7 @@ export default function SearchBar({ onChatCreated }: SearchBarProps) {
                 startContent={<Icon icon="mdi:magnify" className="text-gray-400" />}
                 variant="bordered"
                 classNames={{
-                    input: 'text-sm',
+                    input: 'text-sidebar-placeholder placeholder:text-white/50',
                     inputWrapper: 'bg-zinc-900 border-zinc-800',
                 }}
             />
@@ -89,13 +90,12 @@ export default function SearchBar({ onChatCreated }: SearchBarProps) {
                                 onClick={() => handleUserSelect(user.id)}
                                 className="w-full p-3 flex items-center gap-3 hover:bg-zinc-800 transition-colors"
                             >
-                                <div className="w-10 h-10 rounded-full bg-zinc-700 flex items-center justify-center">
-                                    {user.avatarUrl ? (
-                                        <img src={user.avatarUrl} alt={user.displayName} className="w-full h-full rounded-full" />
-                                    ) : (
-                                        <Icon icon="mdi:account" className="text-gray-400 text-xl" />
-                                    )}
-                                </div>
+                                <UserAvatar
+                                    avatarUrl={user.avatarUrl}
+                                    name={user.displayName}
+                                    className="w-10 h-10"
+                                    iconClassName="text-xl"
+                                />
                                 <span className="text-sm">{user.displayName}</span>
                             </button>
                         ))

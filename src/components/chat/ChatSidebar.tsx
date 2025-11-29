@@ -37,10 +37,10 @@ export default function ChatSidebar({ activeChatId, onChatSelect }: ChatSidebarP
 
     return (
         <>
-            <div className="w-96 bg-zinc-950 border-r border-zinc-800 flex flex-col h-screen">
+            <div className="w-[300px] bg-gradient-to-b from-chat-bg-start to-chat-bg-end border-r border-zinc-800 flex flex-col h-screen">
                 <div className="p-4 border-b border-zinc-800">
                     <div className="flex items-center justify-between mb-4">
-                        <h1 className="text-xl font-bold">Chats</h1>
+                        <h1 className="text-sidebar-title text-white/90">Chats</h1>
                         <div className="flex items-center gap-2">
                             <Button
                                 isIconOnly
